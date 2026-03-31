@@ -11,7 +11,7 @@ export const TEAM = [
     id:    "isai",
     name:  "Isai Aram",
     emoji: "⚡",
-    title: "AI Architect",
+    title: "AI Engineer",
   },
   {
     id:    "jennifer",
@@ -23,7 +23,7 @@ export const TEAM = [
     id:    "diego",
     name:  "Diego Damián",
     emoji: "🛡️",
-    title: "AI Developer",
+    title: "AI Engineer",
   },
   {
     id:    "irvin",
