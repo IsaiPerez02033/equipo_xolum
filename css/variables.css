@@ -1,0 +1,40 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   variables.css — Tokens de diseño del sistema SUSVI Quest Board
+   ─────────────────────────────────────────────────────────────────────────────
+   Centralizo aquí todos los valores reutilizables: colores, fuentes y radios.
+   Si necesito cambiar el tema visual de todo el tablero, solo toco este archivo.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Fondos ── */
+  --bg-deep:       #080c14;                    /* Fondo más profundo (body, config) */
+  --bg-base:       #0a0e17;                    /* Fondo principal del dashboard */
+  --bg-card:       rgba(255, 255, 255, 0.02);  /* Superficie de tarjetas */
+  --bg-card-hover: rgba(255, 255, 255, 0.04);  /* Tarjeta al hacer hover */
+
+  /* ── Bordes ── */
+  --border:        rgba(255, 255, 255, 0.05);  /* Borde sutil por defecto */
+  --border-light:  rgba(255, 255, 255, 0.08);  /* Borde resaltado (hover) */
+
+  /* ── Colores de acento ── */
+  --cyan:          #00e5ff;                     /* Color primario / marca SUSVI */
+  --cyan-dim:      rgba(0, 229, 255, 0.12);    /* Fondo tenue cian */
+  --purple:        #b388ff;                     /* Side quests */
+  --purple-dim:    rgba(179, 136, 255, 0.1);
+  --red:           #ff5252;                     /* Boss fights / errores */
+  --red-dim:       rgba(255, 82, 82, 0.1);
+  --green:         #4caf50;                     /* Disponible / éxito */
+  --green-dim:     rgba(76, 175, 80, 0.12);
+  --amber:         #ffd740;                     /* XP / puntos */
+  --amber-dim:     rgba(255, 215, 64, 0.1);
+  --orange:        #ff9800;                     /* En progreso */
+
+  /* ── Texto ── */
+  --text:          #e0e0e0;                     /* Texto principal */
+  --text-dim:      #667;                        /* Texto secundario */
+  --text-muted:    #445;                        /* Texto muy tenue */
+
+  /* ── Tipografía ── */
+  --font-display:  'Orbitron', monospace;       /* Títulos y badges */
+  --font-body:     'Exo 2', system-ui, sans-serif; /* Cuerpo y descripciones */
+}

@@ -1,0 +1,55 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   base.css — Reset global, tipografía base y estilos de scrollbar
+   ─────────────────────────────────────────────────────────────────────────────
+   Aplico un reset limpio con box-sizing: border-box en todo el documento.
+   Configuro el body con la fuente Exo 2 y el fondo oscuro profundo.
+   También personalizo el scrollbar para que se integre con el tema.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Reset universal ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;  /* Evito scroll horizontal no deseado */
+}
+
+/* ── Scrollbar personalizado (Webkit) ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a2035;
+  border-radius: 3px;
+}
+
+/* ── Botones base ── */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);  /* Feedback táctil sutil al presionar */
+}

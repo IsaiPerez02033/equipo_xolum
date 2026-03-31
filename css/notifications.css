@@ -1,0 +1,282 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   notifications.css — Notificaciones, celebración, confeti y MODAL de nueva tarea
+   ─────────────────────────────────────────────────────────────────────────────
+   Agrego aquí los estilos del modal porque comparte el patrón de overlay
+   con la celebración (fondo oscuro + tarjeta centrada).
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Stack de notificaciones ── */
+.notif-stack {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+  max-width: 380px;
+}
+
+.notif {
+  background: rgba(10, 14, 23, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text);
+  animation: slideInRight 0.35s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.notif.out      { animation: slideOutRight 0.35s ease forwards; }
+.notif.claim    { border-left-color: var(--purple); }
+.notif.complete { border-left-color: var(--cyan); }
+.notif.warn     { border-left-color: var(--orange); }
+
+/* ── Overlay de celebración al completar misión ── */
+.celeb-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.celeb-card {
+  background: rgba(10, 14, 23, 0.98);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 18px;
+  padding: 44px 64px;
+  text-align: center;
+  animation: celebZoom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 80px rgba(0, 229, 255, 0.12);
+}
+
+.celeb-icon  { font-size: 52px; margin-bottom: 8px; }
+.celeb-title { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--cyan); letter-spacing: 3px; }
+.celeb-task  { font-size: 15px; color: #aaa; margin-top: 6px; }
+.celeb-xp    { font-family: var(--font-display); font-size: 36px; font-weight: 900; color: var(--amber); margin-top: 10px; }
+
+/* ── Confeti ── */
+.confetti-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 310;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px; height: 8px;
+  top: -10px;
+  animation: confettiDrop 1.8s ease-in forwards;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   MODAL DE NUEVA TAREA
+   ─────────────────────────────────────────────────────────────────────────────
+   Overlay de fondo oscuro + tarjeta centrada con formulario.
+   Uso z-index: 250 para que quede por encima del header pero debajo de la
+   celebración (z-index: 300).
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
+  padding: 20px;
+  animation: fadeInUp 0.2s ease;
+}
+
+.modal-card {
+  background: rgba(12, 16, 24, 0.98);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 16px;
+  padding: 28px 32px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--cyan);
+  letter-spacing: 3px;
+}
+
+.modal-close {
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 18px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.modal-close:hover { color: var(--red); }
+
+.modal-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+.modal-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+.modal-input:focus {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.modal-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  resize: vertical;
+  min-height: 60px;
+  transition: border-color 0.2s;
+}
+.modal-textarea:focus {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+/* ── Grid de botones de dificultad ── */
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 6px;
+}
+
+.diff-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.diff-btn:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+}
+
+/* Cuando el botón de dificultad está seleccionado */
+.diff-btn.active {
+  border-color: rgba(0, 229, 255, 0.4);
+  background: var(--cyan-dim);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.08);
+}
+
+/* Colores específicos para cada nivel al estar activo */
+.diff-btn.active.diff-trivial { border-color: rgba(76, 175, 80, 0.5); background: var(--green-dim); }
+.diff-btn.active.diff-easy    { border-color: rgba(66, 165, 245, 0.5); background: rgba(66, 165, 245, 0.1); }
+.diff-btn.active.diff-medium  { border-color: rgba(255, 215, 64, 0.5); background: var(--amber-dim); }
+.diff-btn.active.diff-hard    { border-color: rgba(255, 152, 0, 0.5); background: rgba(255, 152, 0, 0.1); }
+.diff-btn.active.diff-epic    { border-color: rgba(255, 82, 82, 0.5); background: var(--red-dim); }
+
+.diff-emoji { font-size: 18px; }
+.diff-name  { font-family: var(--font-display); font-size: 8px; font-weight: 700; letter-spacing: 1px; color: var(--text-dim); }
+.diff-pts   { font-family: var(--font-display); font-size: 10px; font-weight: 800; color: var(--amber); }
+
+/* ── Botones de tipo y fase del modal ── */
+.modal-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.opt-btn {
+  padding: 7px 14px;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.opt-btn:hover {
+  border-color: var(--border-light);
+  color: var(--text);
+}
+
+.opt-btn.active {
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  border-color: rgba(0, 229, 255, 0.3);
+}
+
+/* Colores especiales para tipo cuando están activos */
+.opt-btn.opt-main.active { background: var(--cyan-dim); color: var(--cyan); border-color: rgba(0, 229, 255, 0.3); }
+.opt-btn.opt-side.active { background: var(--purple-dim); color: var(--purple); border-color: rgba(179, 136, 255, 0.3); }
+.opt-btn.opt-boss.active { background: var(--red-dim); color: var(--red); border-color: rgba(255, 82, 82, 0.3); }
+
+/* Color especial para fases */
+.opt-btn.opt-pre.active  { background: rgba(100, 255, 218, 0.08); color: #64ffda; border-color: rgba(100, 255, 218, 0.3); }
+.opt-btn.opt-hack.active { background: var(--amber-dim); color: var(--amber); border-color: rgba(255, 215, 64, 0.3); }
+
+/* ── Botón de crear misión ── */
+.btn-create-task {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.btn-create-task:hover {
+  background: rgba(76, 175, 80, 0.2);
+  box-shadow: 0 0 16px rgba(76, 175, 80, 0.1);
+}

@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   leaderboard.css — Vista de ranking / tabla de posiciones
+   ─────────────────────────────────────────────────────────────────────────────
+   Muestro las posiciones en una lista vertical con tarjetas horizontales.
+   El primer lugar tiene un borde dorado y un badge de MVP.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.lb-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lb-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* ── Primer lugar: borde dorado con glow ── */
+.lb-card.first {
+  border-color: rgba(255, 215, 64, 0.3);
+  box-shadow: 0 0 28px rgba(255, 215, 64, 0.06);
+}
+
+.lb-rank {
+  font-size: 28px;
+  min-width: 42px;
+  text-align: center;
+}
+
+.lb-emoji { font-size: 32px; }
+
+.lb-info { flex: 1; }
+
+.lb-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lb-title {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 1.5px;
+  margin-top: 1px;
+}
+
+.lb-stats {
+  font-size: 11px;
+  color: #778;
+  margin-top: 4px;
+  display: flex;
+  gap: 14px;
+}
+
+.lb-xp {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--amber);
+}
+
+.lb-xp small {
+  font-size: 11px;
+  color: #666;
+  font-weight: 400;
+}
+
+/* ── Badge de MVP para el primer lugar ── */
+.mvp-badge {
+  background: linear-gradient(135deg, var(--amber), var(--orange));
+  color: #000;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 1.5px;
+  font-family: var(--font-display);
+}

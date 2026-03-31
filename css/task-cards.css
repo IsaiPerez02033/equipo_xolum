@@ -1,0 +1,274 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   task-cards.css — Tarjetas de misiones con dificultad y acciones de CRUD
+   ─────────────────────────────────────────────────────────────────────────────
+   Cada tipo de misión tiene su color de borde izquierdo:
+   - main → cian, side → púrpura, boss → rojo
+   
+   NUEVO en esta versión:
+   - Badge de dificultad con colores por nivel (trivial→verde ... epic→rojo)
+   - Botón de eliminar (🗑️) en tarjetas eliminables
+   - Flujo de confirmación inline antes de eliminar
+   - Indicador de quién creó la tarea (emoji pequeño junto al nombre)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Grid de tarjetas ── */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+/* ── Tarjeta base ── */
+.task-card {
+  border-radius: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.25s ease;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.task-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover) !important;
+}
+
+.task-card.completed { opacity: 0.55; }
+
+/* ── Tarjeta pendiente de eliminación: borde rojo pulsante ── */
+.task-card.pending-delete {
+  border-color: rgba(255, 82, 82, 0.4) !important;
+  background: rgba(255, 82, 82, 0.05) !important;
+}
+
+/* ── Variantes por tipo de misión ── */
+.task-card.main { border-left-color: var(--cyan); background: rgba(0, 229, 255, 0.03); }
+.task-card.side { border-left-color: var(--purple); background: rgba(179, 136, 255, 0.03); }
+.task-card.boss {
+  border-left-color: var(--red);
+  background: rgba(255, 82, 82, 0.03);
+  animation: borderGlow 3s ease infinite;
+}
+
+/* ── Fila superior: tipo + dificultad + fase ── */
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.type-badge {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 4px;
+}
+
+.type-badge.main { color: var(--cyan);   border-color: rgba(0, 229, 255, 0.25); }
+.type-badge.side { color: var(--purple); border-color: rgba(179, 136, 255, 0.25); }
+.type-badge.boss { color: var(--red);    border-color: rgba(255, 82, 82, 0.3); }
+
+.phase-badge {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.phase-badge.pre  { color: #64ffda; }
+.phase-badge.hack { color: var(--amber); }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   BADGES DE DIFICULTAD — Coloreados por nivel
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.diff-badge {
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.diff-badge.diff-trivial { color: var(--green);  border-color: rgba(76, 175, 80, 0.3); }
+.diff-badge.diff-easy    { color: #42a5f5;       border-color: rgba(66, 165, 245, 0.3); }
+.diff-badge.diff-medium  { color: var(--amber);   border-color: rgba(255, 215, 64, 0.3); }
+.diff-badge.diff-hard    { color: var(--orange);   border-color: rgba(255, 152, 0, 0.3); }
+.diff-badge.diff-epic    { color: var(--red);      border-color: rgba(255, 82, 82, 0.3); }
+
+/* ── Nombre, descripción, indicador de creador ── */
+.task-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Emoji pequeño que indica quién creó la tarea */
+.created-by {
+  font-size: 12px;
+  opacity: 0.6;
+  cursor: help;
+}
+
+.task-desc {
+  font-size: 12px;
+  color: #778;
+  line-height: 1.55;
+  flex: 1;
+}
+
+/* ── Fila inferior: XP + estado ── */
+.task-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-xp {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 4px;
+}
+
+.status-badge.available   { color: var(--green);  border-color: rgba(76, 175, 80, 0.3); }
+.status-badge.in_progress { color: var(--orange); border-color: rgba(255, 152, 0, 0.3); }
+.status-badge.done        { color: var(--cyan);   border-color: rgba(0, 229, 255, 0.3); }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   BOTONES DE ACCIÓN (claim, complete, release, delete)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  align-items: center;
+}
+
+.btn-claim {
+  flex: 1;
+  padding: 9px 0;
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.btn-claim:hover { background: rgba(0, 229, 255, 0.2); }
+
+.btn-complete {
+  flex: 1;
+  padding: 9px 0;
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.btn-complete:hover { background: rgba(76, 175, 80, 0.2); }
+
+.btn-release {
+  padding: 9px 12px;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+}
+.btn-release:hover { border-color: var(--border-light); }
+
+/* ── Botón de eliminar (🗑️) ── */
+.btn-delete {
+  padding: 7px 10px;
+  background: transparent;
+  color: #555;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  color: var(--red);
+  background: var(--red-dim);
+  border-color: rgba(255, 82, 82, 0.3);
+}
+
+/* ── Confirmación de eliminación inline ── */
+.delete-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 0;
+}
+
+.delete-confirm-msg {
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 600;
+  flex: 1;
+}
+
+.btn-confirm-delete {
+  padding: 6px 12px;
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(255, 82, 82, 0.4);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.btn-confirm-delete:hover { background: rgba(255, 82, 82, 0.25); }
+
+.btn-cancel-delete {
+  padding: 6px 12px;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+}
+.btn-cancel-delete:hover { border-color: var(--border-light); }
+
+.locked-msg {
+  font-size: 11px;
+  color: #555;
+}

@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   stats-bar.css — Tarjetas de estadísticas globales del proyecto
+   ─────────────────────────────────────────────────────────────────────────────
+   Muestro 5 tarjetas horizontales: progreso %, disponibles, en progreso,
+   completadas y XP total. Uso flex con wrap para que se adapten en móvil.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.stats-bar {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  overflow-x: auto;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1 1 110px;
+  min-width: 95px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 800;
+  color: #fff;
+}
+
+.stat-label {
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+/* ── Barra de progreso dentro de la primera tarjeta ── */
+.progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), #64ffda);
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);  /* Transición suave al cambiar % */
+}

@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   header.css — Barra superior fija del dashboard
+   ─────────────────────────────────────────────────────────────────────────────
+   Uso sticky + backdrop-filter para que el header se mantenga visible al hacer
+   scroll, con un efecto de cristal esmerilado sobre el contenido inferior.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.app {
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+/* ── Header principal ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 14, 23, 0.96);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-glyph {
+  font-size: 22px;
+  color: var(--cyan);
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.3));
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 4px;
+}
+
+.header-title span {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 3px;
+  display: block;
+  margin-top: -2px;
+}
+
+/* ── Controles del lado derecho ── */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+.user-xp {
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-icon {
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.btn-icon:hover {
+  border-color: var(--border-light);
+  color: var(--text);
+}
+
+.btn-logout {
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(255, 82, 82, 0.2);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* ── Indicador de conexión en vivo ── */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  animation: borderGlow 2s ease infinite;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.5);
+}
+
+.live-label {
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 1.5px;
+  font-family: var(--font-display);
+}
